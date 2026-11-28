@@ -20,6 +20,9 @@ pub(crate) struct Details {
     /// "auto" (fit the window) or "WIDTHxHEIGHT"; defaults keep old files valid.
     #[serde(default = "default_resolution")]
     resolution: String,
+    /// Folder label shown in the connections list; empty means ungrouped.
+    #[serde(default)]
+    group: String,
 }
 
 fn default_resolution() -> String {
@@ -153,6 +156,7 @@ mod tests {
                 fingerprint: "ab".repeat(32),
             },
             resolution: "auto".into(),
+            group: String::new(),
         }
     }
 

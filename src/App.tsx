@@ -140,7 +140,7 @@ export function App() {
     setDraft(profile ? {
       name: profile.name, host: profile.host, port: String(profile.port),
       username: profile.username, fingerprint: profile.fingerprint,
-      resolution: profile.resolution,
+      resolution: profile.resolution, group: profile.group,
     } : blankDraft);
     setNotice(undefined);
     const saved = hasSavedPassword(profile?.id);
@@ -198,6 +198,7 @@ export function App() {
       username: draft.username,
       fingerprint: draft.fingerprint,
       resolution: draft.resolution,
+      group: draft.group.trim(),
     };
   }
 
@@ -547,6 +548,7 @@ export function App() {
           desktop={desktop}
           notice={notice}
           validDetails={validDetails}
+          groups={[...new Set(profiles.map((profile) => profile.group).filter(Boolean))].sort((a, b) => a.localeCompare(b))}
           onDraftChange={changeDraft}
           onPasswordChange={setPassword}
           onRememberChange={setRemember}

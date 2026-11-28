@@ -44,6 +44,8 @@ export const zh = {
   "config.hostPlaceholder": "workstation.example.com",
   "config.port": "端口",
   "config.username": "用户名",
+  "config.group": "分组",
+  "config.groupPlaceholder": "例如：公司",
   "config.resolution": "分辨率",
   "config.resolutionAuto": "自适应（跟随窗口）",
   "config.usernamePlaceholder": "例如 administrator 或 DOMAIN\\user",

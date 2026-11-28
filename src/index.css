@@ -393,6 +393,33 @@
     background: hsl(var(--background));
   }
 
+  /* Connection folder rows in the sidebar. */
+  .group-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .group-row:hover {
+    background: hsl(var(--accent));
+    color: hsl(var(--foreground));
+  }
+
+  .group-row > svg {
+    transition: transform 120ms;
+  }
+
+  .group-row[aria-expanded="true"] > svg {
+    transform: rotate(90deg);
+  }
+
   /* Title-bar tab strip (auugit glass-tabbar style). */
   .titlebar-tabs {
     display: flex;

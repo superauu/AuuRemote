@@ -8,6 +8,8 @@ export type Details = {
   fingerprint: string;
   /** "auto" (fit the window) or a "WIDTHxHEIGHT" string. */
   resolution: string;
+  /** Folder label shown in the connections list; empty means ungrouped. */
+  group: string;
 };
 export type Profile = Details & { id: number };
 export type Draft = Omit<Details, "port"> & { port: string };
@@ -40,7 +42,7 @@ export type Notice = {
 
 export type BusyState = "loading" | "connecting" | "saving" | "removing";
 
-export const blankDraft: Draft = { name: "", host: "", port: "3389", username: "", fingerprint: "", resolution: "auto" };
+export const blankDraft: Draft = { name: "", host: "", port: "3389", username: "", fingerprint: "", resolution: "auto", group: "" };
 
 /** Resolution presets for the dropdown; "auto" fits the app window. */
 export const RESOLUTION_OPTIONS = [

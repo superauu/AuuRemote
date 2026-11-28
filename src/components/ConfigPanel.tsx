@@ -22,7 +22,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-export function ConfigPanel({ open, onClose, hostField, draft, password, remember, selected, busy, desktop, notice, validDetails, onDraftChange, onPasswordChange, onRememberChange, onConnect, onSave, onRemove, width }: {
+export function ConfigPanel({ open, onClose, hostField, draft, password, remember, selected, busy, desktop, notice, validDetails, groups, onDraftChange, onPasswordChange, onRememberChange, onConnect, onSave, onRemove, width }: {
   open: boolean;
   onClose: () => void;
   hostField: Ref<HTMLInputElement>;
@@ -34,6 +34,8 @@ export function ConfigPanel({ open, onClose, hostField, draft, password, remembe
   desktop: boolean;
   notice?: Notice;
   validDetails: boolean;
+  /** Existing folder labels for the group datalist. */
+  groups: string[];
   onDraftChange: <K extends keyof Draft>(key: K, value: Draft[K]) => void;
   onPasswordChange: (value: string) => void;
   onRememberChange: (value: boolean) => void;
@@ -114,6 +116,22 @@ export function ConfigPanel({ open, onClose, hostField, draft, password, remembe
                     spellCheck={false}
                     required
                   />
+                </Field>
+                <Field label={t("config.group")}>
+                  <input
+                    className="field"
+                    value={draft.group}
+                    onChange={(event) => onDraftChange("group", event.target.value)}
+                    placeholder={t("config.groupPlaceholder")}
+                    maxLength={40}
+                    autoComplete="off"
+                    list="connection-groups"
+                  />
+                  <datalist id="connection-groups">
+                    {groups.map((group) => (
+                      <option key={group} value={group} />
+                    ))}
+                  </datalist>
                 </Field>
                 <Field label={t("config.resolution")}>
                   <select

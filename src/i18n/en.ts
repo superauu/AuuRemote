@@ -46,6 +46,8 @@ export const en: Record<keyof typeof zh, string> = {
   "config.hostPlaceholder": "workstation.example.com",
   "config.port": "Port",
   "config.username": "Username",
+  "config.group": "Group",
+  "config.groupPlaceholder": "e.g. Office",
   "config.resolution": "Resolution",
   "config.resolutionAuto": "Fit to window",
   "config.usernamePlaceholder": "e.g. administrator or DOMAIN\\user",
